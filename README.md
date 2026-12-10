@@ -18,5 +18,28 @@ To remove it:
 
 ```
 brew uninstall hexicon
+```
+
+## Quiddity
+
+[Quiddity](https://github.com/jeffnyman/quiddity) is a port of the Inform 7 toolchain to C#. This formula installs two programs: `quiddity-inbuild`, which creates, builds and releases Inform 7 projects, and `quiddity-lsp`, the language server that Quiddity's VS Code extension uses to build, play and test stories.
+
+```
+brew install jeffnyman/tap/quiddity
+```
+
+Homebrew builds it on your machine the first time, which takes a few minutes, with .NET 10, which it installs for the build. After that, `brew upgrade` brings it up to date with each release.
+
+To remove it:
+
+```
+brew uninstall quiddity
+```
+
+## Removing the Tap
+
+Once you have uninstalled everything you installed from it:
+
+```
 brew untap jeffnyman/tap
 ```
