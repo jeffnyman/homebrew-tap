@@ -1,0 +1,31 @@
+class Quiddity < Formula
+  desc "Inform 7 toolchain in C#: compiles, releases and plays Inform stories"
+  homepage "https://github.com/jeffnyman/quiddity"
+  url "https://github.com/jeffnyman/quiddity/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "f27b5f58e90b2a302592bb4cb70d6c9bbec3a32ead9cc93cff380b39d4f48e32"
+  license "Artistic-2.0"
+  head "https://github.com/jeffnyman/quiddity.git", branch: "main"
+
+  depends_on "dotnet@10" => :build
+
+  def install
+    ENV.prepend_path "PATH", Formula["dotnet@10"].opt_bin
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+    rid = if OS.mac?
+      Hardware::CPU.arm? ? "osx-arm64" : "osx-x64"
+    else
+      Hardware::CPU.arm? ? "linux-arm64" : "linux-x64"
+    end
+    system "bash", "tools/package.sh", rid, version.to_s, "dist"
+    # The programs find Inform's resources (Internal) beside themselves, so they stay
+    # together in libexec, run from bin by small scripts
+    libexec.install Dir["dist/quiddity-#{version}-#{rid}/*"]
+    bin.write_exec_script libexec/"quiddity-inbuild", libexec/"quiddity-lsp"
+  end
+
+  test do
+    system bin/"quiddity-inbuild", "-create", "Hello.inform"
+    system bin/"quiddity-inbuild", "-build", "-project", "Hello.inform"
+    assert_path_exists testpath/"Hello.inform/Build/output.ulx"
+  end
+end
