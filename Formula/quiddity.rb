@@ -8,11 +8,16 @@ class Quiddity < Formula
 
   depends_on "dotnet@10" => :build
 
+  # On macOS, Quiddity is built and tested only for Apple silicon
+  on_macos do
+    depends_on arch: :arm64
+  end
+
   def install
     ENV.prepend_path "PATH", Formula["dotnet@10"].opt_bin
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     rid = if OS.mac?
-      Hardware::CPU.arm? ? "osx-arm64" : "osx-x64"
+      "osx-arm64"
     else
       Hardware::CPU.arm? ? "linux-arm64" : "linux-x64"
     end
