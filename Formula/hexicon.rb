@@ -1,8 +1,8 @@
 class Hexicon < Formula
   desc "Writes interactive fiction: builds, plays, tests, and documents games"
   homepage "https://jeffnyman.github.io/hexicon/"
-  url "https://github.com/jeffnyman/hexicon/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "7cd5456b2ec609fa9279dddf24bbbc69cf22f2e00651d1c63fd65a6dde48979b"
+  url "https://github.com/jeffnyman/hexicon/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "2ac236a2b9830f2c85312ca66d59ad669733f87ec63ed61fcf95dda307e337d5"
   license "GPL-3.0-or-later"
   head "https://github.com/jeffnyman/hexicon.git", branch: "main"
 
