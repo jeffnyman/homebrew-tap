@@ -1,8 +1,8 @@
 class Quiddity < Formula
   desc "Inform 7 toolchain in C#: compiles, releases and plays Inform stories"
   homepage "https://github.com/jeffnyman/quiddity"
-  url "https://github.com/jeffnyman/quiddity/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "39a895247f7810e0aaf706125c0710c939a7d3123f721d30edcb72cbd6b9ef55"
+  url "https://github.com/jeffnyman/quiddity/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "2b61cff2913084539ed26b72024007e436efa167e1e5cfb73a3c14c9d0cfaeee"
   license "Artistic-2.0"
   head "https://github.com/jeffnyman/quiddity.git", branch: "main"
 
@@ -25,10 +25,11 @@ class Quiddity < Formula
     # The programs find Inform's resources (Internal) beside themselves, so they stay
     # together in libexec, run from bin by small scripts
     libexec.install Dir["dist/quiddity-#{version}-#{rid}/*"]
-    bin.write_exec_script libexec/"quiddity-inbuild", libexec/"quiddity-lsp"
+    bin.write_exec_script libexec/"quiddity", libexec/"quiddity-inbuild", libexec/"quiddity-lsp"
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/quiddity --version")
     system bin/"quiddity-inbuild", "-create", "Hello.inform"
     system bin/"quiddity-inbuild", "-build", "-project", "Hello.inform"
     assert_path_exists testpath/"Hello.inform/Build/output.ulx"
