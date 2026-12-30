@@ -1,8 +1,8 @@
 class Quiddity < Formula
   desc "Inform 7 toolchain in C#: compiles, releases and plays Inform stories"
   homepage "https://github.com/jeffnyman/quiddity"
-  url "https://github.com/jeffnyman/quiddity/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "2b61cff2913084539ed26b72024007e436efa167e1e5cfb73a3c14c9d0cfaeee"
+  url "https://github.com/jeffnyman/quiddity/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "4fd0274a87bc8e293aecc9c5a31fb132842d741b092cc4870dbda54ee2fa9679"
   license "Artistic-2.0"
   head "https://github.com/jeffnyman/quiddity.git", branch: "main"
 
